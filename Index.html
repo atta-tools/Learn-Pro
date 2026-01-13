@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILM Online - Learning App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Complete CSS from previous code */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #4A6FA5 0%, #6B8E23 100%); min-height: 100vh; padding: 20px; }
+        .app-container { max-width: 400px; margin: 0 auto; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+        .app-header { background: linear-gradient(135deg, #4A6FA5 0%, #6B8E23 100%); color: white; padding: 25px 20px; text-align: center; }
+        .app-header h1 { font-size: 32px; margin-bottom: 8px; font-weight: 800; }
+        .nav-tabs { display: flex; background: white; border-bottom: 2px solid #f0f0f0; }
+        .nav-tab { flex: 1; padding: 18px 5px; text-align: center; font-weight: 600; color: #666; cursor: pointer; }
+        .nav-tab.active { color: #4A6FA5; border-bottom: 3px solid #4A6FA5; }
+        .tab-content { padding: 20px; min-height: 500px; background: #F5F7FA; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; animation: fadeIn 0.5s; }
+        .card { background: white; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .btn { background: linear-gradient(135deg, #4A6FA5, #3a5a95); color: white; border: none; padding: 16px 24px; border-radius: 12px; font-size: 16px; font-weight: 600; width: 100%; margin: 10px 0; cursor: pointer; }
+        .lesson-item { display: flex; align-items: center; padding: 16px; background: white; border-radius: 12px; margin-bottom: 12px; cursor: pointer; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app">
+        <div class="app-header">
+            <h1>📚 ILM Online</h1>
+            <p>Personalized Learning Platform</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="switchTab('home')"><i class="fas fa-home"></i> Home</div>
+            <div class="nav-tab" onclick="switchTab('learn')"><i class="fas fa-book-open"></i> Learn</div>
+            <div class="nav-tab" onclick="switchTab('quiz')"><i class="fas fa-brain"></i> Quiz</div>
+            <div class="nav-tab" onclick="switchTab('progress')"><i class="fas fa-chart-line"></i> Progress</div>
+        </div>
+        
+        <div class="tab-content">
+            <div class="tab-pane active" id="homeTab">
+                <div class="card">
+                    <h2>🎓 Welcome, Student!</h2>
+                    <p>Your personalized learning journey starts here</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📖 Continue Learning</h3>
+                    <div class="lesson-item" onclick="startLesson('algebra')">
+                        <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px; color: white; font-weight: bold;">M</div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 16px;">Basic Algebra</div>
+                            <div style="font-size: 13px; color: #666;">Mathematics • Grade 6 • 75% complete</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" onclick="startAssessment()">
+                    <i class="fas fa-clipboard-check"></i> Take Adaptive Assessment
+                </button>
+            </div>
+            
+            <div class="tab-pane" id="learnTab">
+                <div class="card">
+                    <h3>📚 All Subjects</h3>
+                    <div class="lesson-item" onclick="openSubject('math')">
+                        <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px; color: white;">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 16px;">Mathematics</div>
+                            <div style="font-size: 13px; color: #666;">Algebra, Geometry, Calculus • 24 lessons</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" style="background: linear-gradient(135deg, #6B8E23, #558b2f);" onclick="downloadForOffline()">
+                    <i class="fas fa-download"></i> Download All for Offline
+                </button>
+            </div>
+            
+            <div class="tab-pane" id="quizTab">
+                <div class="card">
+                    <h3>🧠 Practice Tests</h3>
+                    <div style="background: white; border-radius: 12px; padding: 20px; margin-bottom: 15px;" onclick="startQuiz('math')">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h4>Mathematics Mastery</h4>
+                            <span style="background: #6B8E23; color: white; padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: 600;">85%</span>
+                        </div>
+                        <p style="color: #666; font-size: 14px;">20 questions • 30 minutes • All topics</p>
+                    </div>
+                </div>
+                
+                <button class="btn" style="background: linear-gradient(135deg, #E67E22, #d35400);" onclick="generateAIQuestions()">
+                    <i class="fas fa-robot"></i> Generate AI Practice Questions
+                </button>
+            </div>
+            
+            <div class="tab-pane" id="progressTab">
+                <div class="card" style="text-align: center;">
+                    <h3>📊 Your Progress</h3>
+                    <div style="position: relative; width: 150px; height: 150px; margin: 20px auto;">
+                        <canvas id="progressChart" width="150" height="150"></canvas>
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                            <div style="font-size: 32px; font-weight: 800; color: #4A6FA5;">75%</div>
+                            <div style="font-size: 14px; color: #666;">Overall</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; padding: 20px; color: #666; font-size: 12px; border-top: 1px solid #eee; background: white;">
+            <p>ILM Online © 2024 • Works Offline • No Internet Required</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-pane').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(navTab => navTab.classList.remove('active'));
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        
+        function startAssessment() {
+            alert('Starting Adaptive Assessment...');
+        }
+        
+        function startLesson(lesson) {
+            alert('Opening ' + lesson + ' lesson...');
+        }
+        
+        function openSubject(subject) {
+            alert('Loading ' + subject + ' content...');
+        }
+        
+        function startQuiz(quiz) {
+            alert('Starting ' + quiz + ' quiz... Good luck!');
+        }
+        
+        function downloadForOffline() {
+            alert('Downloading all content for offline use...');
+        }
+        
+        function generateAIQuestions() {
+            alert('Generating personalized AI questions...');
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('ILM Online App Loaded');
+            alert('App loaded successfully!');
+        });
+    </script>
+</body>
+</html>
